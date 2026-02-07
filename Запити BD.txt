@@ -1,0 +1,82 @@
+1
+SELECT 
+       p.name AS [товар],
+       c.name AS [категорія]
+FROM Product p
+JOIN Category c ON c.id = p.id_category
+JOIN Delivery d ON d.id_product = p.id
+JOIN Supplier s ON s.id = d.id_supplier
+WHERE s.name = N'ООО Паньки'
+   OR s.name = N'ООО Які люди';
+2
+SELECT 
+    p.name  AS [товар],
+    s.name  AS [постачальник],
+    pr.name AS [виробник],
+    c.name  AS [категорія]
+FROM Product p
+JOIN Category c   ON p.id_category = c.id
+JOIN Producer pr  ON p.id_producer = pr.id
+JOIN Delivery d   ON d.id_product = p.id
+JOIN Supplier s   ON s.id = d.id_supplier
+WHERE 
+    pr.name NOT LIKE '%а%' 
+    AND pr.name NOT LIKE '%к%'
+    AND pr.name NOT LIKE '%м%'
+    AND c.name NOT LIKE '%Круп%';  
+3
+SELECT 
+    p.name  AS [товар],
+    c.name  AS [категорія],
+    s.name  AS [постачальник],
+    co.name AS [Країна виробника]
+FROM Product p
+JOIN Category c   ON p.id_category = c.id
+JOIN Producer pr  ON p.id_producer = pr.id
+JOIN Delivery d   ON d.id_product = p.id
+JOIN Supplier s   ON s.id = d.id_supplier
+JOIN Address a    ON a.id = pr.id_address
+JOIN City ct      ON ct.id = a.id_city
+JOIN Region r     ON r.id = ct.id_region
+JOIN Country co   ON co.id = r.id_country
+WHERE 
+    d.date_of_delivery BETWEEN '2025-02-10' AND GETDATE()
+    AND co.name NOT LIKE N'%Україна%'
+    AND co.name NOT LIKE N'%Молдова%'
+    AND co.name NOT LIKE N'%Польща%'
+    AND p.price < 50;
+4
+SELECT 
+    p.name  AS [товар],
+    c.name  AS [категорія],
+    s.name  AS [постачальник],
+    co.name AS [Країна виробника]
+FROM Product p
+JOIN Category c   ON p.id_category = c.id
+JOIN Producer pr  ON p.id_producer = pr.id
+JOIN Delivery d   ON d.id_product = p.id
+JOIN Supplier s   ON s.id = d.id_supplier
+JOIN Address a    ON a.id = pr.id_address
+JOIN City ct      ON ct.id = a.id_city
+JOIN Region r     ON r.id = ct.id_region
+JOIN Country co   ON co.id = r.id_country
+WHERE 
+    c.name LIKE N'%Солодощі%'
+    OR c.name LIKE N'%Напої%'
+   AND p.price > 100
+    
+1
+SELECT 
+    p.name AS [товар],
+    pr.name AS [виробник]
+FROM Producer pr
+LEFT JOIN Product p ON p.id_producer = pr.id
+WHERE p.id IS NULL;
+2
+SELECT 
+    c.name AS [категорія]
+FROM Category c
+LEFT JOIN Product p ON p.id_category = c.id
+WHERE p.id IS NULL;
+3
+
